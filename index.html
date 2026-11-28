@@ -574,11 +574,11 @@
         }
 
         .photo-frame img {
-            width: 100%;
-            height: 280px;
-            object-fit: cover;
-            border-radius: 8px;
-            margin-bottom: 12px;
+           width: 100%;
+           height: auto;       /* 👈 بدل 280px علشان تاخد طولها الطبيعي بالكامل */
+           display: block;     /* يشيل أي مسافة فاضية تحت الصورة */
+           border-radius: 8px;
+           margin-bottom: 12px;
         }
 
         .photo-caption {
