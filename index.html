@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>عيد ميلاد سعيد | ذكرى مميزة</title>
+    <!-- خطوط عربية فاخرة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <!-- مكتبة الأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* =========================================
+           1. لوحة الألوان المطوّرة (Silk Ivory & Deep Rose Gold)
+           ========================================= */
+        :root {
+            --bg-ivory: #FAF7F2;
+            /* عاجي حريري دافئ */
+            --bg-sand: #F2E9DF;
+            /* رملي ناعم */
+            --surface: #FFFFFF;
+            /* أبيض نقي */
+            --ink-dark: #241B18;
+            /* بني داكن غني للنصوص */
+            --rose-gold: #B87D62;
+            /* روز جولد راقٍ ومتزن */
+            --rose-gold-hover: #9E654B;
+            --gold-shimmer: #D4AF7A;
+            /* ذهبي ناعم للتفاصيل */
+            --text-muted: #75665F;
+            --border-subtle: rgba(184, 125, 98, 0.22);
+            --shadow-card: 0 12px 32px rgba(36, 27, 24, 0.05);
+            --radius-lg: 22px;
+            --radius-md: 14px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html,
+        body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-ivory);
+            color: var(--ink-dark);
+            line-height: 1.7;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* =========================================
+           2. شاشة العد التنازلي (3 - 2 - 1)
+           ========================================= */
+        .countdown-screen {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, #FAF7F2 0%, #EFE4D6 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        .countdown-screen.hidden-screen {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .count-circle {
+            width: 118px;
+            height: 118px;
+            border-radius: 50%;
+            background: var(--surface);
+            border: 1.5px solid var(--gold-shimmer);
+            box-shadow: 0 18px 40px rgba(184, 125, 98, 0.16);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .count-circle::after {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border-radius: 50%;
+            border: 1px solid rgba(184, 125, 98, 0.25);
+        }
+
+        .count-num {
+            font-family: 'Amiri', serif;
+            font-size: 3.9rem;
+            font-weight: 700;
+            color: var(--rose-gold);
+            line-height: 1;
+        }
+
+        .count-hint {
+            margin-top: 18px;
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* =========================================
+           3. صورتها كاملة بالطول مالئة للشاشة
+           ========================================= */
+        .fullscreen-hero {
+            position: relative;
+            width: 100%;
+            height: 100svh;
+            min-height: 580px;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .hero-bg-photo {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            z-index: 1;
+            animation: gentleZoom 18s ease-in-out infinite alternate;
+        }
+
+        @keyframes gentleZoom {
+            0% {
+                transform: scale(1);
+            }
+
+            100% {
+                transform: scale(1.06);
+            }
+        }
+
+        .hero-gradient {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top,
+                    rgba(24, 17, 14, 0.86) 0%,
+                    rgba(24, 17, 14, 0.38) 40%,
+                    rgba(24, 17, 14, 0.04) 72%,
+                    rgba(24, 17, 14, 0.18) 100%);
+            z-index: 2;
+        }
+
+        /* أيقونة الموسيقى الدائرية فقط بدون نص */
+        .music-icon-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 10;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            color: var(--ink-dark);
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+            transition: all 0.3s ease;
+        }
+
+        .music-icon-btn.playing {
+            background: var(--rose-gold);
+            color: var(--surface);
+            border-color: var(--rose-gold);
+            animation: softPulse 1.8s infinite;
+        }
+
+        @keyframes softPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(184, 125, 98, 0.5);
+            }
+
+            50% {
+                box-shadow: 0 0 0 10px rgba(184, 125, 98, 0);
+            }
+        }
+
+        .hero-overlay-text {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+            max-width: 650px;
+            padding: 30px 22px 42px;
+            text-align: center;
+            color: var(--surface);
+        }
+
+        .hero-subtitle-tag {
+            display: inline-block;
+            font-size: 0.82rem;
+            letter-spacing: 1.5px;
+            color: #F3D9C4;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .hero-overlay-text h1 {
+            font-family: 'Amiri', serif;
+            font-size: clamp(2.15rem, 7.5vw, 3.35rem);
+            line-height: 1.2;
+            margin-bottom: 10px;
+            font-weight: 700;
+            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+        }
+
+        .hero-simple-msg {
+            font-size: clamp(0.96rem, 3.6vw, 1.08rem);
+            color: rgba(255, 255, 255, 0.92);
+            font-weight: 400;
+            margin-bottom: 24px;
+        }
+
+        .scroll-down-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(5px);
+            color: var(--surface);
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            animation: bounceDown 2s infinite;
+        }
+
+        @keyframes bounceDown {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(6px);
+            }
+        }
+
+        /* =========================================
+           4. قسم التورتة ونفخ الشمعة
+           ========================================= */
+        .cake-section {
+            padding: 64px 20px;
+            text-align: center;
+            background-color: var(--bg-ivory);
+        }
+
+        .section-heading {
+            font-family: 'Amiri', serif;
+            font-size: clamp(1.9rem, 6vw, 2.45rem);
+            color: var(--ink-dark);
+            margin-bottom: 6px;
+        }
+
+        .section-sub {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+        }
+
+        .cake-stage {
+            background: var(--surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 46px 20px 36px;
+            max-width: 520px;
+            margin: 0 auto;
+            box-shadow: var(--shadow-card);
+            position: relative;
+        }
+
+        .cake-stage::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 24px;
+            right: 24px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold-shimmer), transparent);
+        }
+
+        .cake-visual {
+            position: relative;
+            width: 170px;
+            height: 115px;
+            margin: 25px auto 28px;
+            cursor: pointer;
+        }
+
+        .cake-tier {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 10px 10px 4px 4px;
+        }
+
+        .tier-bottom {
+            bottom: 0;
+            width: 170px;
+            height: 44px;
+            background: linear-gradient(180deg, #E6D2C0 0%, #D4B9A1 100%);
+            box-shadow: 0 4px 0 #BE9E82;
+        }
+
+        .tier-middle {
+            bottom: 44px;
+            width: 136px;
+            height: 38px;
+            background: linear-gradient(180deg, #FAF3EB 0%, #EDE0D1 100%);
+        }
+
+        .tier-top {
+            bottom: 82px;
+            width: 102px;
+            height: 30px;
+            background: linear-gradient(180deg, #CE997F 0%, #B87D62 100%);
+        }
+
+        .gold-candle {
+            position: absolute;
+            bottom: 112px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 38px;
+            background: linear-gradient(90deg, #D4AF7A, #F6E2A3, #B89047);
+            border-radius: 3px;
+        }
+
+        .candle-flame {
+            position: absolute;
+            top: -22px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 14px;
+            height: 22px;
+            background: radial-gradient(circle at 50% 80%, #FFF 15%, #FFE066 55%, #F59F00 100%);
+            border-radius: 50% 50% 35% 35%;
+            box-shadow: 0 0 14px #FFE066, 0 0 24px rgba(245, 159, 0, 0.55);
+            animation: flameDance 0.6s infinite alternate;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .candle-flame.blown-out {
+            opacity: 0;
+            transform: translateX(-50%) scale(0);
+        }
+
+        @keyframes flameDance {
+            0% {
+                transform: translateX(-50%) scale(1) rotate(-2deg);
+            }
+
+            100% {
+                transform: translateX(-50%) scale(1.08) rotate(2deg);
+            }
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 28px;
+            border-radius: 50px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: all 0.25s ease;
+            min-height: 48px;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary {
+            background-color: var(--rose-gold);
+            color: var(--surface);
+            box-shadow: 0 6px 18px rgba(184, 125, 98, 0.28);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--rose-gold-hover);
+        }
+
+        .btn-outline {
+            background-color: var(--surface);
+            color: var(--ink-dark);
+            border: 1.5px solid var(--rose-gold);
+        }
+
+        .wish-toast {
+            display: none;
+            margin-top: 22px;
+            padding: 18px;
+            background-color: var(--bg-sand);
+            border-radius: var(--radius-md);
+            color: var(--ink-dark);
+            font-family: 'Amiri', serif;
+            font-size: 1.22rem;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .wish-toast.visible {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* =========================================
+           5. تنسيق الأقسام وحالة الفراغ
+           ========================================= */
+        .section-padded {
+            padding: 64px 0;
+        }
+
+        .bg-sand {
+            background-color: var(--bg-sand);
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .section-top-bar {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 14px;
+            margin-bottom: 32px;
+        }
+
+        .empty-placeholder {
+            background: rgba(255, 255, 255, 0.72);
+            border: 1.5px dashed var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 40px 20px;
+            text-align: center;
+            color: var(--text-muted);
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        .empty-placeholder i {
+            font-size: 1.8rem;
+            color: var(--rose-gold);
+            margin-bottom: 12px;
+            opacity: 0.85;
+        }
+
+        .empty-placeholder p {
+            font-size: 0.96rem;
+            margin-bottom: 16px;
+        }
+
+        /* =========================================
+           6. قسم الرسائل (Guestbook)
+           ========================================= */
+        .messages-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .msg-card {
+            background: var(--surface);
+            padding: 22px 20px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 4px 16px rgba(36, 27, 24, 0.03);
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .msg-text {
+            font-size: 0.98rem;
+            color: var(--ink-dark);
+            margin-bottom: 14px;
+            line-height: 1.75;
+        }
+
+        .msg-author {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-top: 10px;
+            border-top: 1px solid var(--bg-sand);
+        }
+
+        .author-badge {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--bg-sand);
+            color: var(--rose-gold-hover);
+            font-family: 'Amiri', serif;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .author-title {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--rose-gold-hover);
+        }
+
+        /* =========================================
+           7. قسم الصور والذكريات (Gallery)
+           ========================================= */
+        .photos-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .photo-frame {
+            background: var(--surface);
+            padding: 12px 12px 18px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-card);
+            animation: fadeIn 0.4s ease;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .photo-caption {
+            text-align: center;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--ink-dark);
+            word-wrap: break-word;
+        }
+
+        /* =========================================
+           8. كبسولة الزمن (رسالة للمستقبل)
+           ========================================= */
+        .capsule-card {
+            background: var(--surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 34px 22px;
+            max-width: 620px;
+            margin: 0 auto;
+            box-shadow: var(--shadow-card);
+            text-align: center;
+        }
+
+        .capsule-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg-sand);
+            color: var(--rose-gold-hover);
+            padding: 5px 14px;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .capsule-form textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #DFD2C5;
+            border-radius: var(--radius-md);
+            font-family: 'Cairo', sans-serif;
+            font-size: 16px;
+            background: var(--bg-ivory);
+            color: var(--ink-dark);
+            margin-bottom: 14px;
+            outline: none;
+            resize: vertical;
+        }
+
+        .capsule-form textarea:focus {
+            border-color: var(--rose-gold);
+            background: var(--surface);
+        }
+
+        .saved-capsule-box {
+            display: none;
+            background: var(--bg-ivory);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 22px 18px;
+            text-align: center;
+        }
+
+        .saved-capsule-box.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .saved-capsule-text {
+            font-family: 'Amiri', serif;
+            font-size: 1.25rem;
+            color: var(--ink-dark);
+            margin-bottom: 14px;
+            line-height: 1.7;
+            word-wrap: break-word;
+        }
+
+        .edit-capsule-btn {
+            background: none;
+            border: none;
+            color: var(--rose-gold-hover);
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        /* =========================================
+           9. النوافذ المنبثقة (Modals)
+           ========================================= */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(36, 27, 24, 0.52);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            z-index: 1000;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .modal-box {
+            background: var(--surface);
+            width: 100%;
+            max-width: 440px;
+            border-radius: var(--radius-lg);
+            padding: 24px 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.14);
+        }
+
+        .modal-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--bg-sand);
+        }
+
+        .modal-top h3 {
+            font-family: 'Amiri', serif;
+            font-size: 1.45rem;
+            color: var(--ink-dark);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--ink-dark);
+        }
+
+        .input-control {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #DFD2C5;
+            border-radius: 12px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 16px;
+            background: var(--bg-ivory);
+            color: var(--ink-dark);
+            outline: none;
+        }
+
+        .input-control:focus {
+            border-color: var(--rose-gold);
+            background: var(--surface);
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .file-picker-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 18px;
+            border: 1.5px dashed var(--rose-gold);
+            border-radius: 12px;
+            background: var(--bg-ivory);
+            color: var(--rose-gold-hover);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .file-status {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-top: 6px;
+            word-break: break-all;
+        }
+
+        .w-100 {
+            width: 100%;
+        }
+
+        .footer {
+            padding: 28px 18px;
+            text-align: center;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            background: var(--bg-ivory);
+        }
+
+        /* =========================================
+           10. Media Queries للتابلت واللابتوب
+           ========================================= */
+        @media (min-width: 640px) {
+            .section-top-bar {
+                flex-direction: row;
+                justify-content: space-between;
+                text-align: right;
+            }
+
+            .messages-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .photos-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 22px;
+            }
+        }
+
+        @media (min-width: 920px) {
+            .photos-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 1. شاشة العد التنازلي (3 - 2 - 1) -->
+    <div id="countdown-screen" class="countdown-screen">
+        <div class="count-circle">
+            <span id="count-num" class="count-num">3</span>
+        </div>
+        <p class="count-hint"> جاهزه .....</p>
+    </div>
+
+    <!-- 2. صورتها كاملة بالطول مالئة للشاشة -->
+    <header class="fullscreen-hero">
+        <!-- أيقونة الموسيقى فقط -->
+        <!-- <button id="music-btn" class="music-icon-btn" aria-label="تشغيل أو إيقاف الموسيقى">
+            <i class="fas fa-music" id="music-icon"></i>
+        </button> -->
+        <audio id="bg-music" loop>
+            <source src="Albumaty.Com_mhmwd_alasyly_kl_snt_-_ealan_wady_dglt_llttwyr_alakary.mp3" type="audio/mpeg">
+        </audio>
+
+        <!-- ضعي رابط أو اسم صورتها الطولية هنا مكان الرابط الموجود في src -->
+        <img src="h.jpeg" alt="صورة أختي" class="hero-bg-photo">
+
+        <div class="hero-gradient"></div>
+
+        <div class="hero-overlay-text">
+            <span class="hero-subtitle-tag">عيد ميلاد سعيد</span>
+            <h1>كل سنة وانت طيبه يا بوبتى</h1>
+            <p class="hero-simple-msg">وجودك في حياتي هو أحلى نعمة، بحبك.</p>
+            <a href="#cake-section" class="scroll-down-btn" aria-label="انزل للأسفل">
+                <i class="fas fa-chevron-down"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- 3. قسم اتمني أمنية والتورتة -->
+    <section id="cake-section" class="cake-section">
+        <div class="container">
+            <h2 class="section-heading">اتمني أمنية</h2>
+            <p class="section-sub">غمضي عينك، اتمني حاجة نفسك تتحقق السنة دي، واطفي الشمعة</p>
+
+            <div class="cake-stage">
+                <div class="cake-visual" id="cake-visual">
+                    <div class="gold-candle">
+                        <div class="candle-flame" id="candle-flame"></div>
+                    </div>
+                    <div class="cake-tier tier-top"></div>
+                    <div class="cake-tier tier-middle"></div>
+                    <div class="cake-tier tier-bottom"></div>
+                </div>
+
+                <button id="blow-candle-btn" class="btn btn-primary">نفخ الشمعة ✨</button>
+
+                <div id="wish-toast" class="wish-toast">
+                    "يا رب كل أمنية اتمنيتيها دلوقتي تتحقق وتكون سنة خير وفرحة لقلبك."
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. قسم الرسائل -->
+    <section id="messages-section" class="section-padded bg-sand">
+        <div class="container">
+            <div class="section-top-bar">
+                <div>
+                    <h2 class="section-heading">رسائل من القلب</h2>
+                    <p class="section-sub" style="margin-bottom: 0;"></p>
+                </div>
+                <button class="btn btn-primary" onclick="openModal('msg-modal')">
+                    <i class="fas fa-pen"></i> اكتب رسالة
+                </button>
+            </div>
+
+            <div id="empty-msgs-box" class="empty-placeholder">
+                <i class="far fa-envelope-open"></i>
+                <p>لا توجد رسائل بعد.. كُن أول من يترك لها كلمة حلوة للذكرى!</p>
+                <button class="btn btn-outline" onclick="openModal('msg-modal')">إضافة أول رسالة</button>
+            </div>
+
+            <div id="messages-grid" class="messages-grid"></div>
+        </div>
+    </section>
+
+    <!-- 5. قسم الصور والذكريات -->
+    <section id="photos-section" class="section-padded">
+        <div class="container">
+            <div class="section-top-bar">
+                <div>
+                    <h2 class="section-heading">أجمل الذكريات</h2>
+                    <p class="section-sub" style="margin-bottom: 0;"></p>
+                </div>
+                <button class="btn btn-outline" onclick="openModal('photo-modal')">
+                    <i class="fas fa-camera"></i> أضف صورة
+                </button>
+            </div>
+
+            <div id="empty-photos-box" class="empty-placeholder">
+                <i class="far fa-images"></i>
+                <p>الألبوم فارغ حالياً.. شاركوا أجمل صوركم وذكرياتكم معها هنا!</p>
+                <button class="btn btn-primary" onclick="openModal('photo-modal')">إضافة أول صورة</button>
+            </div>
+
+            <div id="photos-grid" class="photos-grid"></div>
+        </div>
+    </section>
+
+    <!-- 6. كبسولة الزمن (رسالة للمستقبل) -->
+    <section id="capsule-section" class="section-padded bg-sand">
+        <div class="container">
+            <div class="capsule-card">
+                <span class="capsule-badge"><i class="fas fa-hourglass-half"></i> كبسولة الزمن • 2027</span>
+                <h2 class="section-heading">رسالة لنفسك السنة الجاية</h2>
+                <p class="section-sub" style="margin-bottom: 22px;">اكتبي حلم نفسك تحققيه أو كلمة لنفسك تقرأيها في عيد
+                    ميلادك الجاي</p>
+
+                <form id="capsule-form" class="capsule-form">
+                    <textarea id="capsule-input" rows="3" placeholder="اكتبي رسالتك لنفسك هنا..." required></textarea>
+                    <button type="submit" class="btn btn-primary w-100">حفظ الرسالة في الكبسولة ✨</button>
+                </form>
+
+                <div id="saved-capsule-box" class="saved-capsule-box">
+                    <p id="saved-capsule-text" class="saved-capsule-text"></p>
+                    <button type="button" id="edit-capsule-btn" class="edit-capsule-btn">تعديل الرسالة</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="footer">
+        <p>صُنع بكل حب خصيصاً لعيد ميلادك • 2026</p>
+    </footer>
+
+    <!-- نافذة إضافة رسالة -->
+    <div id="msg-modal" class="modal-overlay" onclick="closeBackdrop(event, 'msg-modal')">
+        <div class="modal-box">
+            <div class="modal-top">
+                <h3>اكتب لها رسالة</h3>
+                <button class="modal-close" onclick="closeModal('msg-modal')">&times;</button>
+            </div>
+            <form id="msg-form">
+                <div class="input-group">
+                    <label for="sender-name">اسمك</label>
+                    <input type="text" id="sender-name" class="input-control" placeholder="اكتب اسمك..." required>
+                </div>
+                <div class="input-group">
+                    <label for="sender-text">رسالتك</label>
+                    <textarea id="sender-text" class="input-control" rows="4" placeholder="اكتب كلمتك ليها هنا..."
+                        required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">نشر الرسالة</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة إضافة صورة -->
+    <div id="photo-modal" class="modal-overlay" onclick="closeBackdrop(event, 'photo-modal')">
+        <div class="modal-box">
+            <div class="modal-top">
+                <h3>إضافة صورة للذكرى</h3>
+                <button class="modal-close" onclick="closeModal('photo-modal')">&times;</button>
+            </div>
+            <form id="photo-form">
+                <div class="input-group">
+                    <label for="photo-file" class="file-picker-box">
+                        <i class="fas fa-image fa-lg"></i>
+                        <span>اختر صورة من الموبايل</span>
+                    </label>
+                    <input type="file" id="photo-file" accept="image/*" required>
+                    <div id="file-status" class="file-status">لم يتم اختيار صورة</div>
+                </div>
+                <div class="input-group">
+                    <label for="photo-note">تعليق بسيط</label>
+                    <input type="text" id="photo-note" class="input-control" placeholder="اكتب كلمة عن الصورة..."
+                        required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">إضافة الصورة</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- مكتبة الاحتفال -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        // 1. العد التنازلي (3 - 2 - 1)
+        const countdownScreen = document.getElementById("countdown-screen");
+        const countNum = document.getElementById("count-num");
+        let count = 3;
+
+        window.addEventListener("DOMContentLoaded", () => {
+            loadStoredContent();
+
+            const timer = setInterval(() => {
+                count--;
+                if (count > 0) {
+                    countNum.textContent = count;
+                } else {
+                    clearInterval(timer);
+                    countdownScreen.classList.add("hidden-screen");
+                    celebrate();
+                }
+            }, 900);
+        });
+
+        function celebrate() {
+            confetti({
+                particleCount: 60,
+                spread: 65,
+                colors: ['#B87D62', '#E6D2C0', '#D4AF7A', '#FFFFFF'],
+                origin: { y: 0.6 }
+            });
+        }
+
+        // 2. التحكم في الموسيقى (أيقونة فقط)
+        const musicBtn = document.getElementById("music-btn");
+        const bgMusic = document.getElementById("bg-music");
+        const musicIcon = document.getElementById("music-icon");
+        let playing = false;
+
+        musicBtn.addEventListener("click", () => {
+            if (playing) {
+                bgMusic.pause();
+                musicBtn.classList.remove("playing");
+                musicIcon.className = "fas fa-music";
+            } else {
+                bgMusic.play().catch(() => { });
+                musicBtn.classList.add("playing");
+                musicIcon.className = "fas fa-pause";
+            }
+            playing = !playing;
+        });
+
+        // 3. إطفاء الشمعة
+        const blowBtn = document.getElementById("blow-candle-btn");
+        const cakeVisual = document.getElementById("cake-visual");
+        const flame = document.getElementById("candle-flame");
+        const wishToast = document.getElementById("wish-toast");
+        let isBlown = false;
+
+        function toggleCandle() {
+            if (!isBlown) {
+                flame.classList.add("blown-out");
+                wishToast.classList.add("visible");
+                blowBtn.textContent = "إشعال الشمعة مرة أخرى 🔥";
+                isBlown = true;
+                celebrate();
+            } else {
+                flame.classList.remove("blown-out");
+                wishToast.classList.remove("visible");
+                blowBtn.textContent = "نفخ الشمعة ✨";
+                isBlown = false;
+            }
+        }
+
+        blowBtn.addEventListener("click", toggleCandle);
+        cakeVisual.addEventListener("click", toggleCandle);
+
+        // 4. النوافذ المنبثقة
+        function openModal(id) {
+            document.getElementById(id).classList.add("active");
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove("active");
+        }
+
+        function closeBackdrop(e, id) {
+            if (e.target.id === id) closeModal(id);
+        }
+
+        // 5. إدارة الرسائل
+        const msgForm = document.getElementById("msg-form");
+        const messagesGrid = document.getElementById("messages-grid");
+        const emptyMsgsBox = document.getElementById("empty-msgs-box");
+
+        msgForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            const name = document.getElementById("sender-name").value.trim();
+            const text = document.getElementById("sender-text").value.trim();
+            if (!name || !text) return;
+
+            appendMessage(name, text);
+            const saved = JSON.parse(localStorage.getItem("final_bday_msgs") || "[]");
+            saved.push({ name, text });
+            localStorage.setItem("final_bday_msgs", JSON.stringify(saved));
+
+            msgForm.reset();
+            closeModal("msg-modal");
+            celebrate();
+        });
+
+        function appendMessage(name, text) {
+            emptyMsgsBox.style.display = "none";
+            const card = document.createElement("div");
+            card.className = "msg-card";
+            card.innerHTML = `
+                <p class="msg-text">${escapeHTML(text)}</p>
+                <div class="msg-author">
+                    <span class="author-badge">${escapeHTML(name.charAt(0))}</span>
+                    <span class="author-title">${escapeHTML(name)}</span>
+                </div>
+            `;
+            messagesGrid.prepend(card);
+        }
+
+        // 6. إدارة الصور
+        const photoFile = document.getElementById("photo-file");
+        const fileStatus = document.getElementById("file-status");
+        const photoForm = document.getElementById("photo-form");
+        const photosGrid = document.getElementById("photos-grid");
+        const emptyPhotosBox = document.getElementById("empty-photos-box");
+
+        photoFile.addEventListener("change", function () {
+            if (this.files && this.files[0]) {
+                fileStatus.textContent = this.files[0].name;
+            }
+        });
+
+        photoForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            const file = photoFile.files[0];
+            const note = document.getElementById("photo-note").value.trim();
+            if (!file || !note) return;
+
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+                const img = new Image();
+                img.onload = function () {
+                    const canvas = document.createElement("canvas");
+                    const maxW = 650;
+                    const scale = maxW / img.width;
+                    canvas.width = maxW;
+                    canvas.height = img.height * scale;
+
+                    const ctx = canvas.getContext("2d");
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    const compressed = canvas.toDataURL("image/jpeg", 0.78);
+
+                    appendPhoto(compressed, note);
+                    try {
+                        const saved = JSON.parse(localStorage.getItem("final_bday_photos") || "[]");
+                        saved.push({ src: compressed, note });
+                        localStorage.setItem("final_bday_photos", JSON.stringify(saved));
+                    } catch (err) { }
+
+                    photoForm.reset();
+                    fileStatus.textContent = "لم يتم اختيار صورة";
+                    closeModal("photo-modal");
+                    celebrate();
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        function appendPhoto(src, note) {
+            emptyPhotosBox.style.display = "none";
+            const frame = document.createElement("div");
+            frame.className = "photo-frame";
+            frame.innerHTML = `
+                <img src="${src}" alt="ذكرى">
+                <p class="photo-caption">${escapeHTML(note)}</p>
+            `;
+            photosGrid.prepend(frame);
+        }
+
+        // 7. كبسولة الزمن
+        const capsuleForm = document.getElementById("capsule-form");
+        const capsuleInput = document.getElementById("capsule-input");
+        const savedCapsuleBox = document.getElementById("saved-capsule-box");
+        const savedCapsuleText = document.getElementById("saved-capsule-text");
+        const editCapsuleBtn = document.getElementById("edit-capsule-btn");
+
+        capsuleForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            const val = capsuleInput.value.trim();
+            if (!val) return;
+            localStorage.setItem("final_bday_capsule", val);
+            showSavedCapsule(val);
+            celebrate();
+        });
+
+        editCapsuleBtn.addEventListener("click", () => {
+            savedCapsuleBox.classList.remove("active");
+            capsuleForm.style.display = "block";
+        });
+
+        function showSavedCapsule(text) {
+            capsuleForm.style.display = "none";
+            savedCapsuleText.textContent = `"${text}"`;
+            savedCapsuleBox.classList.add("active");
+        }
+
+        // 8. استرجاع المحتوى المحفوظ
+        function loadStoredContent() {
+            const msgs = JSON.parse(localStorage.getItem("final_bday_msgs") || "[]");
+            msgs.forEach(m => appendMessage(m.name, m.text));
+
+            const photos = JSON.parse(localStorage.getItem("final_bday_photos") || "[]");
+            photos.forEach(p => appendPhoto(p.src, p.note));
+
+            const capsule = localStorage.getItem("final_bday_capsule");
+            if (capsule) {
+                capsuleInput.value = capsule;
+                showSavedCapsule(capsule);
+            }
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            }[tag]));
+        }
+    </script>
+</body>
+
+</html>
